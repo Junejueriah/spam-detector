@@ -15,8 +15,14 @@ st.caption('Detects promotional and scam-style spam. It does not detect threats 
 msg=st.text_area('Paste a message')
 
 if st.button('Check'):
-    pred=model.predict(vec.transform([clean(msg)]))[0]
-    if pred==1:
-        st.error('Spam')
+    if not msg.strip():
+        st.warning('Please paste a message first.')
     else:
-        st.success('Not spam')
+        X=vec.transform([clean(msg)])
+        pred=model.predict(X)[0]
+        spam_prob=model.predict_proba(X)[0][1]
+        
+    if pred==1:
+        st.error(f'Spam({spam_prob:.0%}confidence)')
+    else:
+        st.success(f'Not spam({1-spam_prob:.0%}confidence)')
