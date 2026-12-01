@@ -11,6 +11,7 @@ model=joblib.load('model.pkl')
 vec=joblib.load('vec.pkl')
 
 st.title('Spam Message Detector')
+st.caption('Detects promotional and scam-style spam. It does not detect threats or abuse.')
 msg=st.text_area('Paste a message')
 
 if st.button('Check'):
